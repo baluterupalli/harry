@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>You are special</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --pink:#ff4d8d;
+  --bg:#0b0b0e;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter, sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(255,77,141,.18), transparent 60%),
+    repeating-radial-gradient(circle, rgba(255,255,255,.03) 0 1px, transparent 1px 28px),
+    var(--bg);
+  color:#fff;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+}
+
+.app{
+  width:100%;
+  max-width:420px;
+  padding:24px;
+  text-align:center;
+}
+
+.screen{
+  animation:fadeIn .6s ease;
+}
+.hidden{display:none}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(.97)}
+  to{opacity:1;transform:none}
+}
+
+/* Loader */
+.loader{
+  margin-top:80px;
+}
+.loader img{
+  width:120px;
+}
+.loader p{
+  margin-top:16px;
+  opacity:.7;
+}
+
+/* Heart */
+.heart-wrap{
+  margin:40px auto 20px;
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:radial-gradient(circle, var(--pink), #ff2f78);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 40px rgba(255,77,141,.7);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+}
+.heart{
+  font-size:42px;
+}
+
+.script{
+  font-family:"Dancing Script", cursive;
+}
+
+.sub{
+  opacity:.7;
+  font-size:14px;
+}
+
+.btn{
+  margin-top:28px;
+  padding:14px 26px;
+  border-radius:30px;
+  border:none;
+  background:linear-gradient(90deg,var(--pink),#ff2f78);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 10px 30px rgba(255,77,141,.4);
+}
+
+/* Reveal list */
+.list{
+  margin-top:26px;
+}
+.item{
+  background:linear-gradient(180deg,#3a1628,#2a0f1e);
+  margin:12px 0;
+  padding:14px;
+  border-radius:18px;
+  cursor:pointer;
+  font-size:14px;
+}
+.item span{opacity:.6}
+
+/* Note */
+.note{
+  margin-top:30px;
+  background:linear-gradient(180deg,#ffc1da,#ff9ec5);
+  color:#4a1230;
+  border-radius:18px;
+  padding:22px;
+  animation:letterOpen .7s ease;
+}
+@keyframes letterOpen{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:none}
+}
+
+.footer{
+  margin-top:28px;
+  font-size:12px;
+  opacity:.5;
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SCREEN 1 -->
+  <div id="screen1" class="screen">
+    <div class="heart-wrap">
+      <div class="heart"><img src="miko.gif"/></div>
+    </div>
+    <h1 class="script" style="color:var(--pink); margin-top:50px">Hey Sushmii!</h1>
+    <p class="sub">Happy Valentine's Day Bangaaram..</p>
+    <button class="btn" onclick="openHeart()">Open My Heart 💗 <br> Wanna Say Something!</button>
+  </div>
+
+  <!-- LOADER 1 -->
+  <div id="loader1" class="hidden loader">
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMWlqOHFhM2w4N2Z2NnB6YjYycmg2cGd3NnJtZ2N1MWZ6bTR4bSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/26tPoyDhjiJ2g7rEs/giphy.gif">
+    <p>Opening my heart...</p>
+  </div>
+
+  <!-- SCREEN 2 -->
+  <div id="screen2" class="hidden screen">
+    <div class="heart-wrap">
+      <div class="heart">💗</div>
+    </div>
+    <h1 class="script">Just for you</h1>
+    <p class="sub">Tap each one</p>
+
+    <div class="list">
+      <div class="item" onclick="reveal(this)">♡</div>
+      <div class="item" onclick="reveal(this)">♡</div>
+      <div class="item" onclick="reveal(this)">♡</div>
+      <div class="item" onclick="reveal(this)">♡</div>
+      <div class="item" onclick="reveal(this)">♡</div>
+    </div>
+
+    <button class="btn" onclick="seeMore()">Inkaa cheppanaa??</button>
+  </div>
+
+  <!-- LOADER 2 -->
+  <div id="loader2" class="hidden loader">
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdGZlNnR3eWd2aXk4cGlhZDVpY3M2b2Z3NXF6emV2c2s1ZW5sYyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/xTiTnMhJTwNHChdTZS/giphy.gif">
+    <p>Chivarigaa...</p>
+  </div>
+
+  <!-- SCREEN 3 -->
+  <div id="screen3" class="hidden screen">
+    <h1 class="script">Neekosam oka chinna note..</h1>
+    <div class="note">
+      <p>
+        Nuv naaku chaalaa chaalaa chaalaa special.
+        <br><br>
+        Oka maata cheppanaa, <br>
+        appudappuduu konchem overthink chesthuu, naakemaipoothadoo.. nenemaipoothaanoo ani aaloochisthuu burra paadu cheskuntuu untaav..
+        Manam ippudu dooram gaa unnaam kaabatti, neeku nen cheppedentante.. nuv ekkuva deni gurinchiii stress theeskoovaddu.. chill gaa undu..
+        enjoy cheyyi gattigaa..
+        <br>
+        Ee stressuuu.. burra paadu cheskoovataalu annii.. manam kalisi undetappudu chedduvugaani.. endukante appudu nen nee pakkane untaa kadaa.. :)
+        <br><br>
+        Happy Valentines Day My Love <3. 
+	<br> <br>
+        <i> I Love You!!💗</i>
+      </p>
+    </div>
+    <div class="footer"><br>With Love <br><br> Balu Terupalli</div>
+  </div>
+
+</div>
+
+<script>
+const messages = [
+  "Telusaa, Nenu neethoo unnappudu unde vibe ehh veru!",
+  "Naakosam nuv pette prathii chinna effort nen chaalaa special ani feel ayyelaa chesthundi!",
+  "You make things feel lighter. Nee pakkana unte baauntadi eppuduu!!",
+  "You’re naturally charming, asalu antha andam elaa alaa??",
+  "You’re genuinely special"
+];
+let i = 0;
+
+function reveal(el){
+  if(el.textContent !== "♡") return;
+  el.textContent = messages[i] || "💗";
+  i++;
+}
+
+function openHeart(){
+  screen1.classList.add("hidden");
+  loader1.classList.remove("hidden");
+  setTimeout(()=>{
+    loader1.classList.add("hidden");
+    screen2.classList.remove("hidden");
+  },2000);
+}
+
+function seeMore(){
+  screen2.classList.add("hidden");
+  loader2.classList.remove("hidden");
+  setTimeout(()=>{
+    loader2.classList.add("hidden");
+    screen3.classList.remove("hidden");
+  },2000);
+}
+</script>
+
+</body>
+</html>
